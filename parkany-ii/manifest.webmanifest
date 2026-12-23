@@ -1,0 +1,26 @@
+{
+  "name": "Párkány II · Budapest",
+  "short_name": "Párkány II",
+  "lang": "hu",
+  "description": "Budapest három városi madár szemével.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#0c2630",
+  "background_color": "#0c2630",
+  "icons": [
+    {
+      "src": "ikon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "ikon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
