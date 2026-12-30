@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="hu">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10343c">
+<title>Budapest kerületenként · Párkány II</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#153a3e;background:#f9f6ec;font:16px/1.4 "Avenir Next","Segoe UI",sans-serif}
+header{background:#10343c;color:#fff9eb}
+main,header div{max-width:980px;margin:auto;padding:0 24px}
+header div{position:relative;padding-block:28px 30px;overflow:hidden}
+header svg{position:absolute;bottom:0;right:4%;width:35%;color:#96c9b9}
+small,h2{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:650}
+small{color:#ffdc98}h1{font:normal clamp(27px,4vw,45px)/1.2 Georgia,serif;margin:7px 0 0}
+h2{border-bottom:1px solid #d5dad0;padding-bottom:7px;margin:26px 0 0;color:#486566}
+p{margin:20px 0 10px}
+nav{display:grid;grid-template-columns:1fr 1fr;column-gap:34px}
+a{color:inherit;text-underline-offset:3px}
+nav a,.all{display:flex;align-items:center;text-decoration:none;gap:12px;border-bottom:1px solid #d5dad0;padding:13px 6px}
+nav a:hover,nav a:focus-visible{background:#efe8d5}
+.num{width:46px;color:#96601f;font:22px Georgia,serif;text-align:center}
+.area{flex:1;font-weight:600}
+.bar{margin-top:5px;height:4px;display:flex;overflow:hidden;background:#d3d9d4;border-radius:4px}
+i,b{background:#00675d}b{background:#c78032}
+.value{font-size:14px;font-variant-numeric:tabular-nums;color:#4a6364}
+strong{color:#00675d}nav a>span:last-child{font-size:22px;color:#6b8080}
+.legend{display:flex;align-items:center;gap:16px;font-size:13px;color:#3e5659;flex-wrap:wrap}
+.legend span:before{content:'';display:inline-block;width:10px;height:10px;background:#00675d;border-radius:2px;margin-right:6px}
+.legend span:nth-child(2):before{background:#c78032}.legend span:last-child:before{background:#c3cecb}
+.all{border:1px solid #b6c7c0;border-radius:8px;justify-content:space-between;padding:12px 15px;font-weight:600;margin:18px 0}
+.all:hover{background:#e8e8d9}
+footer{font-size:13px;color:#456264;padding:16px 0 28px}
+@media(max-width:770px){nav{grid-template-columns:1fr}header svg{width:29%;right:0}}
+@media(max-width:560px){
+  header div,main{padding-inline:16px}header div{padding-block:16px}header svg{width:134px;right:-19px;opacity:.72}
+  h1{max-width:230px;font-size:27px}small,h2{font-size:11px}
+  p{font-size:14px;margin-top:14px}nav a{gap:9px;padding:12px 0}.num{width:37px;font-size:19px}
+  .legend{font-size:12px;gap:11px}.area{font-size:15px}.value{font-size:13px}h2{margin-top:19px}
+}
+</style>
+<header><div>
+<small>Párkány II · Épülettérkép</small>
+<h1>Budapest kerületenként</h1>
+<svg viewBox="0 0 330 136" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true">
+<path d="M1 115h328M10 122h95m23 0h44m9 0h131M24 128h110m47 0h67m18 0h30M61 133h25m12 0h117"/>
+<path d="M15 111V82h7V61l3-12 3 12v21h8l6-8 6 8h6V58l4-21 4 21v17l11-12 11 12V57l4-20 4 20v17h14l8-8 8 8h9V59l4-20 4 20v5h5V51h42v13h5v-5l4-20 4 20v15h9l8-8 8 8h14V57l4-20 4 20v18l11-12 11 12V58l4-21 4 21v24h6l6-8 6 8h8V61l3-12 3 12v21h7v29z"/>
+<path d="M146 51q1-19 15-24l4-13 4 13q14 6 15 24m-31 0q1-19 9-24m15 24q-1-19-9-24m-3 24V3m-6 10h12M15 87h300M15 107h300M135 82l30-19 30 19zm-4-7v36m68-36v36M54 82h38m146 0h38"/>
+<path stroke-width="7" stroke-dasharray="3 5" d="M22 97h106m75 0h107M147 57h37"/>
+<path stroke="#ffdc98" stroke-width="12" stroke-dasharray="3 5" d="M139 97h53"/>
+</svg>
+</div></header>
+<main>
+<p>Válassz térképet. A számok az egyedi modellek és az összes játékbeli épület arányát mutatják.</p>
+<div class="legend"><span>Egyedi</span><span>Részleges</span><span>Alapmodell</span></div>
+<a class="all" href="../belvaros.html">Teljes várostérkép <span>↗</span></a>
+<h2>Kerületek</h2>
+<nav aria-label="Kerületek"><a href="./i.html"><span class="num">I.</span><span class="area">Budavár<span class="bar"><i style="width:0.8742434431741762%"></i><b style="width:12.77740416946873%"></b></span></span><span class="value"><strong>13</strong> / 1487</span><span aria-hidden="true">›</span></a>
+<a href="./ii.html"><span class="num">II.</span><span class="area">Rózsadomb és környéke<span class="bar"><i style="width:0%"></i><b style="width:1.8134715025906736%"></b></span></span><span class="value"><strong>0</strong> / 772</span><span aria-hidden="true">›</span></a>
+<a href="./v.html"><span class="num">V.</span><span class="area">Belváros–Lipótváros<span class="bar"><i style="width:3.0651340996168583%"></i><b style="width:31.130268199233715%"></b></span></span><span class="value"><strong>32</strong> / 1044</span><span aria-hidden="true">›</span></a>
+<a href="./vi.html"><span class="num">VI.</span><span class="area">Terézváros<span class="bar"><i style="width:0.7198952879581152%"></i><b style="width:14.070680628272251%"></b></span></span><span class="value"><strong>11</strong> / 1528</span><span aria-hidden="true">›</span></a>
+<a href="./vii.html"><span class="num">VII.</span><span class="area">Erzsébetváros<span class="bar"><i style="width:1.0695187165775402%"></i><b style="width:5.763517528223411%"></b></span></span><span class="value"><strong>18</strong> / 1683</span><span aria-hidden="true">›</span></a>
+<a href="./viii.html"><span class="num">VIII.</span><span class="area">Józsefváros<span class="bar"><i style="width:1.8899622007559849%"></i><b style="width:16.42167156656867%"></b></span></span><span class="value"><strong>45</strong> / 2381</span><span aria-hidden="true">›</span></a>
+<a href="./ix.html"><span class="num">IX.</span><span class="area">Ferencváros<span class="bar"><i style="width:1.2379642365887207%"></i><b style="width:8.59697386519945%"></b></span></span><span class="value"><strong>18</strong> / 1454</span><span aria-hidden="true">›</span></a>
+<a href="./xi.html"><span class="num">XI.</span><span class="area">Újbuda<span class="bar"><i style="width:0.6370178129055091%"></i><b style="width:15.406393771381385%"></b></span></span><span class="value"><strong>54</strong> / 8477</span><span aria-hidden="true">›</span></a>
+<a href="./xii.html"><span class="num">XII.</span><span class="area">Hegyvidék<span class="bar"><i style="width:0.30792917628945343%"></i><b style="width:0.03849114703618168%"></b></span></span><span class="value"><strong>16</strong> / 5196</span><span aria-hidden="true">›</span></a>
+<a href="./xiii.html"><span class="num">XIII.</span><span class="area">Újlipótváros és környéke<span class="bar"><i style="width:0%"></i><b style="width:0.17421602787456447%"></b></span></span><span class="value"><strong>0</strong> / 574</span><span aria-hidden="true">›</span></a>
+<a href="./xiv.html"><span class="num">XIV.</span><span class="area">Zugló<span class="bar"><i style="width:4.858934169278997%"></i><b style="width:0.6269592476489029%"></b></span></span><span class="value"><strong>31</strong> / 638</span><span aria-hidden="true">›</span></a></nav>
+<h2>További területek</h2>
+<nav aria-label="További területek"><a href="./margitsziget.html"><span class="num">◇</span><span class="area">Margitsziget<span class="bar"><i style="width:0%"></i><b style="width:0%"></b></span></span><span class="value"><strong>0</strong> / 5</span><span aria-hidden="true">›</span></a>
+<a href="./budaors.html"><span class="num">◇</span><span class="area">Budaörs<span class="bar"><i style="width:0.18832391713747645%"></i><b style="width:0%"></b></span></span><span class="value"><strong>7</strong> / 3717</span><span aria-hidden="true">›</span></a>
+<a href="./torokbalint.html"><span class="num">◇</span><span class="area">Törökbálint<span class="bar"><i style="width:0%"></i><b style="width:0%"></b></span></span><span class="value"><strong>0</strong> / 2</span><span aria-hidden="true">›</span></a></nav>
+<footer>Csak a játékban szereplő épületek és épületrészek láthatók. Az egyes kerületeknek eltérő méretű részét járhatod be.<br>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap közreműködők</a> · ODbL</footer>
+</main>
+</html>

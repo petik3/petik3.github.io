@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="hu">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>Margitsziget épülettérképe · Párkány II</title>
+<style>
+*{box-sizing:border-box}
+:root{--dark:#13373c;--paper:#fbf8ef;--green:#00675d;--amber:#c78032;--stone:#a9b5b6;--rose:#b4374a;--hair:#d1d6cc;--muted:#496165;font:14px/1.35 "Avenir Next","Segoe UI",sans-serif;color:var(--dark)}
+body{margin:0;display:grid;grid-template-rows:auto 1fr;height:100vh;height:100dvh;background:var(--paper)}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:none;background:none;padding:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #d88a29;outline-offset:1px}
+header{background:#102e36;color:var(--paper);display:flex;align-items:center;padding:0 24px;min-height:66px;gap:21px}
+header b{font:23px Georgia,serif;color:#ffdc98;border-right:1px solid #ffffff47;padding-right:20px;white-space:nowrap}
+header b i{font-size:.76em}
+h1,h2,h3,p{margin:0}
+h1{font:22px Georgia,serif}
+#close{margin-left:auto;border:1px solid #ffffff5c;padding:8px 14px;border-radius:6px}
+main{display:grid;min-height:0;grid-template-columns:322px 1fr}
+aside{padding:21px 22px 10px;overflow:auto;display:flex;flex-direction:column;gap:13px;border-right:1px solid var(--hair);z-index:1;box-shadow:4px 0 19px #1a3e4412}
+section{position:relative;min-width:0;min-height:0;overflow:hidden}
+select,input{font-size:14px;width:100%;border:1px solid #b5c3bd;border-radius:6px;padding:10px 11px;background:#fffef8}
+select{font-weight:600}
+label,small,.eyebrow{display:block;color:var(--muted);font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:650}
+#stats{display:flex;gap:12px;align-items:center;padding:1px 0}
+#tot{font:29px Georgia,serif}
+#pct{font-size:14px;font-weight:700;color:var(--green);margin-left:auto}
+.track{display:flex;height:7px;min-height:7px;overflow:hidden;border-radius:6px;background:var(--stone);margin-top:-6px}
+#progress{background:var(--green)}
+#part{background:var(--amber)}
+#legend{display:grid;gap:2px}
+#legend button{display:flex;align-items:center;gap:9px;padding:6px 7px;border-radius:5px;text-align:left}
+#legend button:hover,#results button:hover{background:#e8e9df}
+#legend button[aria-pressed=true]{background:#e4e6d9;box-shadow:inset 0 0 0 1px #b6bfb8}
+#legend b{margin-left:auto;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:11px;height:11px;flex-shrink:0;border-radius:2px;background:var(--stone);vertical-align:middle}
+.s1{background:var(--amber)}.s2{background:var(--green)}.s3{background:var(--rose);border-radius:50%}
+#priority{border-block:1px solid var(--hair);padding:6px 1px;display:grid;gap:3px}
+#priority button{display:flex;align-items:center;justify-content:space-between;font-weight:600;padding:5px 0;text-align:left;gap:10px}
+#priority button:after{content:"→";font-size:16px;margin-left:auto}
+#priority button:hover,#priority button[aria-pressed=true]{color:#a6552c}
+#priority button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+#results{display:grid;align-content:start;overflow:auto;min-height:95px;flex:1}
+#results button{display:flex;align-items:center;gap:9px;border-bottom:1px solid #dcded6;font-size:13px;text-align:left;padding:9px 5px}
+#results button[aria-current=true]{background:#e4ebe4}
+#results span{flex:1}
+#results .s3:not(:empty){width:20px;height:20px;font:600 11px/20px sans-serif;text-align:center;color:#fff}
+#list-info{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin-bottom:-6px}
+#clear{text-decoration:underline;text-underline-offset:3px}
+#map{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#map:active{cursor:grabbing}
+#view,#zoom,#key,#detail,#mini{position:absolute;background:var(--paper);box-shadow:0 3px 14px #14383b22;border-radius:8px;border:1px solid #bac6bb}
+#view{top:17px;left:17px;padding:10px 14px;font-size:13px;font-weight:600}
+#zoom{right:17px;top:17px;overflow:hidden;display:grid}
+#zoom button{font-size:23px;width:43px;height:42px}
+#zoom button+button{border-top:1px solid var(--hair)}
+#view:hover,#zoom button:hover,#close:hover{background:#ffdfaa;color:var(--dark)}
+#detail{bottom:29px;left:17px;width:min(351px,calc(100% - 170px));padding:16px 21px 18px;box-shadow:0 6px 25px #0e2d3724}
+#kind{display:flex;align-items:center;gap:8px;margin-right:12px}
+h2{font:24px/1.1 Georgia,serif;margin:8px 0 5px}
+#caption{font-size:13px;color:var(--muted)}
+#address{margin-bottom:6px;font-size:13px;font-weight:600}
+#hide{position:absolute;top:0;right:5px;width:34px;height:34px;font-size:22px}
+#fly{margin-top:11px;background:var(--dark);padding:10px 16px;color:#ffdc98;border-radius:6px;font-weight:600}
+#fly:hover{background:var(--green)}
+#steps{display:flex;align-items:center;gap:6px;margin-top:10px}
+#steps button{padding:7px 10px;border:1px solid #bac6bb;border-radius:6px;font-size:13px;font-weight:600}
+#steps button:hover{background:#e8e9df}
+#steps small{margin:auto;letter-spacing:0;font-size:12px}
+#next small{color:#8f2f3e;letter-spacing:.06em;font-size:10px;margin-bottom:2px}
+#next[aria-pressed=true]{text-decoration:none}
+@media(max-height:502px){#steps{display:none}}
+#mini{bottom:45px;right:17px;background:#f8f6e8;width:152px;height:106px;cursor:crosshair}
+#pin-layer{position:absolute;top:17px;left:154px;background:var(--paper);border:1px solid #bac6bb;box-shadow:0 3px 14px #14383b22;border-radius:8px;padding:10px 12px;font-size:13px;font-weight:600}
+#pin-layer[aria-pressed=true]{color:white;background:#22546d}
+#pin-layer::before,.s4{display:inline-block;content:'';width:10px;height:10px;background:#377098;border:1px solid white;box-shadow:0 0 0 1px #275772;border-radius:50%;margin-right:7px;vertical-align:baseline}
+#priority{font-size:13px}
+#shortcuts{display:none}
+@media (max-width:560px) and (min-height:685px){
+  #shortcuts{display:grid;position:absolute;bottom:5%;left:5%;width:90%;grid-template-columns:1fr 1fr;gap:7px}
+  #shortcuts small{grid-column:1/-1;text-align:center;padding:5px;color:#2c5358}
+  #shortcuts button{background:var(--paper);font-size:14px;padding:12px 9px;border:1px solid #bac6bb;border-radius:8px;font-weight:600;box-shadow:0 2px 6px #14383b0e}
+}
+#results button{overflow-wrap:anywhere}
+#results .extra{display:block;color:var(--muted);font-size:11px;line-height:1.35;margin-top:3px}
+#tot{font-size:26px}
+#map:focus{outline-offset:-3px}
+@media(min-width:741px) and (max-width:970px){main{grid-template-columns:276px 1fr}#mini{display:none}aside{padding:14px}#detail{width:calc(100% - 34px)}}
+#key{display:none}
+footer{position:absolute;bottom:0;right:0;font:11px/1.25 Arial,sans-serif;background:#f9f8efd9;padding:4px 7px}
+a{color:inherit}
+#distance{position:absolute;bottom:30px;right:18px;border:solid var(--dark);border-width:0 1px 2px;text-align:center;font-size:11px;text-shadow:0 0 4px white}
+@media(min-width:741px) and (max-height:700px){aside{gap:9px;padding:14px 18px}#legend button{padding:4px 6px}#priority{padding:5px 0}header{min-height:52px}}
+@media(max-width:740px),(max-height:502px){
+  header{min-height:47px;padding:0 14px;gap:11px}header b{display:none}h1{font-size:18px}#close{padding:6px 10px}
+  main{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  aside{display:none;padding:12px;gap:8px;background:var(--paper);position:absolute;inset:47px 0 0;z-index:3}
+  body.panel aside{display:flex}
+  #key{display:block;position:static;background:#ffdc98;color:#173940;border:none;padding:6px 10px;margin-left:auto;font-size:13px}
+  #close{margin-left:0;font-size:13px}
+  section{grid-row:2}
+  #detail{left:10px;width:calc(100% - 20px);padding:12px 15px;bottom:25px}h2{font-size:20px;margin-top:5px}
+  #pin-layer{left:130px;top:9px;padding:9px;font-size:12px}
+  #mini,#distance{display:none}#view{top:9px;left:10px;padding:9px;font-size:12px}#zoom{top:9px;right:10px}
+  select,input{font-size:16px}#legend button{min-height:36px}#results button{min-height:42px}#results{min-height:140px}
+  #list-info{margin-bottom:0}footer{font-size:10px}
+  #fly{margin-top:6px;padding:9px 13px}
+  #quick{position:absolute;top:57px;left:10px;font-size:12px;background:#102e36e6;color:#fff4db;border-radius:6px;padding:8px 10px;line-height:1.55}
+  #quick .dot{margin-right:6px;border:1px solid #fff9}
+  #quick div:first-child{margin-bottom:4px;color:#ffdc98}
+  #quick:not([hidden]){display:block}
+}
+@media(min-width:741px) and (min-height:503px){#quick{display:none}}
+@media(max-height:502px){#detail{width:274px}#caption,#quick,#address{display:none!important}h2{font-size:17px}#kind{font-size:10px}}
+#district{width:min(310px,36vw);min-width:0;background:#20464c;color:#fff4db;border:1px solid #ffffff50;font-weight:600}
+#district option{color:#13373c;background:#fbf8ef}
+#district:focus-visible{outline-color:#ffdc98}
+#area{margin-top:5px}
+#legend button:disabled,#pin-layer:disabled{opacity:.55;cursor:default}
+#index{margin-right:12px;font-weight:600}
+#priority{flex:none}
+@media(max-width:740px),(max-height:502px){
+  body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  aside{inset:calc(50px + env(safe-area-inset-top)) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  header{min-height:50px;padding:4px 10px;gap:7px}
+  h1{display:none}
+  #district{flex:1;padding:8px 6px;font-size:16px}
+  #close,#key{min-height:36px}
+  #quick{pointer-events:none;max-width:70%}#quick strong{display:block;color:#ffdc98}
+  #detail{max-height:60%;overflow:auto}
+  #results{min-height:165px}
+}
+@media(max-width:740px) and (max-height:700px){
+  #quick div:not(:first-of-type){display:none}
+  #quick div:first-child{margin:0}
+}
+@media(max-width:360px){#pin-layer{left:108px}#view,#pin-layer{padding-inline:7px}}
+</style>
+<header><b>Párkány <i>II</i></b><h1>Épülettérkép</h1>
+<select id="district" aria-label="Kerület"><option value="">Kerületek · teljes város</option></select>
+<button id="key">Szűrés</button><button id="close" hidden>Vissza</button></header>
+<main>
+<aside>
+<div><label for="area">Városrész</label>
+<select id="area"><option value="-1">Budapest és környéke</option></select></div>
+<div id="stats"><strong id="tot"></strong><small>egyedi<br>épület</small><span id="pct"></span></div>
+<div class="track"><span id="progress"></span><span id="part"></span></div>
+<div id="legend"></div>
+<div id="priority"><button id="south">Újbuda és két pesti ház</button><button id="recent">Legutóbbi ütem</button><button id="next"><i class="dot s3"></i><span><small>Következő ütem</small><span id="next-name"></span></span></button></div>
+<input type="search" id="query" placeholder="Épület, utca, látnivaló, #azonosító…" aria-label="Épület keresése">
+<div id="list-info"><span id="count"></span><button id="clear">Szűrők törlése</button></div>
+<div id="results"></div>
+</aside>
+<section>
+<canvas tabindex="0" aria-label="Budapest térképe. Mozgatás a nyilakkal, nagyítás a plusz és mínusz billentyűvel." id="map"></canvas>
+<button id="view">Egész terület</button><button id="pin-layer" aria-pressed="false">Látnivalók</button><div id="zoom"><button aria-label="Nagyítás" id="plus">+</button><button aria-label="Kicsinyítés" id="minus">−</button></div>
+<div id="quick"></div>
+<nav id="shortcuts" hidden><small>Közelítés a városrészre</small></nav>
+<canvas id="mini" width="304" height="212" aria-label="Áttekintő térkép"></canvas><div id="distance"></div>
+<div id="detail" hidden><button id="hide" aria-label="Adatlap bezárása">×</button><small id="kind"></small><h2></h2><p id="address"></p><p id="caption"></p><button id="fly" hidden>Odarepülök　→</button>
+<nav id="steps" aria-label="Épületek léptetése"><button id="prev">← Előző</button><small></small><button id="forward">Következő →</button></nav>
+</div>
+<footer><a id="index" href="./terkep/index.html">Kerületlista</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap közreműködők</a> · ODbL</footer>
+</section>
+</main>
+<script id="data" type="application/json">{"districts":[{"id":1,"name":"Budavár","roman":"I.","slug":"i","counts":[1284,190,13]},{"id":2,"name":"Rózsadomb és környéke","roman":"II.","slug":"ii","counts":[758,14,0]},{"id":5,"name":"Belváros–Lipótváros","roman":"V.","slug":"v","counts":[687,325,32]},{"id":6,"name":"Terézváros","roman":"VI.","slug":"vi","counts":[1302,215,11]},{"id":7,"name":"Erzsébetváros","roman":"VII.","slug":"vii","counts":[1568,97,18]},{"id":8,"name":"Józsefváros","roman":"VIII.","slug":"viii","counts":[1945,391,45]},{"id":9,"name":"Ferencváros","roman":"IX.","slug":"ix","counts":[1311,125,18]},{"id":11,"name":"Újbuda","roman":"XI.","slug":"xi","counts":[7117,1306,54]},{"id":12,"name":"Hegyvidék","roman":"XII.","slug":"xii","counts":[5178,2,16]},{"id":13,"name":"Újlipótváros és környéke","roman":"XIII.","slug":"xiii","counts":[573,1,0]},{"id":14,"name":"Zugló","roman":"XIV.","slug":"xiv","counts":[603,4,31]},{"id":0,"slug":"margitsziget","name":"Margitsziget","roman":"","ring":[[-695,-3080],[-705,-3070],[-705,-3060],[-705,-3050],[-705,-3040],[-705,-3030],[-715,-3020],[-725,-3010],[-725,-3000],[-725,-2990],[-725,-2980],[-725,-2970],[-725,-2960],[-725,-2950],[-735,-2940],[-745,-2930],[-745,-2920],[-745,-2910],[-745,-2900],[-745,-2890],[-745,-2880],[-745,-2870],[-745,-2860],[-745,-2850],[-745,-2840],[-745,-2830],[-745,-2820],[-746,-2810],[-755,-2800],[-764,-2790],[-765,-2780],[-765,-2770],[-764,-2760],[-764,-2750],[-763,-2740],[-763,-2730],[-762,-2720],[-761,-2710],[-761,-2700],[-760,-2690],[-758,-2680],[-757,-2670],[-755,-2660],[-753,-2650],[-748,-2640],[-745,-2630],[-745,-2620],[-745,-2610],[-745,-2600],[-745,-2590],[-745,-2580],[-745,-2570],[-745,-2560],[-745,-2550],[-743,-2540],[-742,-2530],[-741,-2520],[-740,-2510],[-739,-2500],[-738,-2490],[-737,-2480],[-736,-2470],[-735,-2460],[-734,-2450],[-732,-2440],[-732,-2430],[-730,-2420],[-730,-2410],[-728,-2400],[-727,-2390],[-727,-2380],[-725,-2370],[-723,-2360],[-721,-2350],[-719,-2340],[-717,-2330],[-715,-2320],[-713,-2310],[-711,-2300],[-708,-2290],[-706,-2280],[-704,-2270],[-702,-2260],[-700,-2250],[-697,-2240],[-695,-2230],[-693,-2220],[-691,-2210],[-688,-2200],[-686,-2190],[-684,-2180],[-681,-2170],[-679,-2160],[-677,-2150],[-674,-2140],[-672,-2130],[-670,-2120],[-667,-2110],[-665,-2100],[-661,-2090],[-656,-2080],[-650,-2070],[-645,-2060],[-619,-2060],[-609,-2070],[-601,-2080],[-594,-2090],[-589,-2100],[-585,-2110],[-581,-2120],[-578,-2130],[-574,-2140],[-570,-2150],[-566,-2160],[-562,-2170],[-559,-2180],[-554,-2190],[-550,-2200],[-545,-2210],[-541,-2220],[-537,-2230],[-532,-2240],[-528,-2250],[-524,-2260],[-520,-2270],[-515,-2280],[-511,-2290],[-506,-2300],[-502,-2310],[-498,-2320],[-494,-2330],[-490,-2340],[-485,-2350],[-481,-2360],[-476,-2370],[-472,-2380],[-468,-2390],[-463,-2400],[-459,-2410],[-454,-2420],[-449,-2430],[-444,-2440],[-439,-2450],[-434,-2460],[-430,-2470],[-425,-2480],[-420,-2490],[-415,-2500],[-410,-2510],[-405,-2520],[-401,-2530],[-396,-2540],[-391,-2550],[-388,-2560],[-388,-2570],[-387,-2580],[-387,-2590],[-385,-2600],[-384,-2610],[-382,-2620],[-379,-2630],[-375,-2640],[-370,-2650],[-366,-2660],[-361,-2670],[-353,-2680],[-346,-2690],[-339,-2700],[-329,-2710],[-318,-2720],[-313,-2730],[-304,-2740],[-290,-2750],[-287,-2760],[-286,-2770],[-286,-2780],[-284,-2790],[-275,-2800],[-266,-2810],[-265,-2820],[-264,-2830],[-255,-2840],[-245,-2850],[-245,-2860],[-245,-2870],[-235,-2880],[-225,-2890],[-225,-2900],[-225,-2910],[-225,-2920],[-225,-2930],[-215,-2940],[-205,-2950],[-205,-2960],[-205,-2970],[-195,-2980],[-185,-2990],[-185,-3000],[-185,-3010],[-175,-3020],[-165,-3030],[-165,-3040],[-165,-3050],[-165,-3060],[-165,-3070],[-155,-3080]],"box":[-765,-3080,-155,-2060],"areas":[],"counts":[5,0,0],"labels":[[-660,-2246,"Schulek Frigyes sétány"],[-708,-2437,"Víziváros · Batthyány tér"]],"route":[6682,7933,8035,7740],"routeName":"Schulek Frigyes sétány"},{"id":24,"name":"Budaörs","roman":"","slug":"budaors","counts":[3710,0,7]},{"id":25,"name":"Törökbálint","roman":"","slug":"torokbalint","counts":[2,0,0]}],"zones":["Ferenciek tere","Kossuth Lajos utca · Astoria","Váci utca · Vigadó","Egyetem tér · Fővám tér","Deák tér · Bazilika","Szabadság tér","Kossuth tér","Szent István körút","Szent Gellért tér · Műegyetem","Bartók Béla út · Gárdonyi tér","Lágymányosi utca · Kende utca","Móricz Zsigmond körtér","Feneketlen-tó · Villányi út","Újbuda-központ · Allee","Andrássy út · Oktogon","Nyugati · Nagymező utca","Kodály körönd · Lendvay utca","Belső-Erzsébetváros","Külső-Erzsébetváros · Garay tér","Palotanegyed · Blaha","Józsefváros · Keleti","Józsefváros · Teleki tér","Ludovika · Orczy-kert","Belső-Ferencváros","Középső-Ferencváros","Müpa · Haller park","Városliget · Hősök tere · Állatkert","Újlipótváros · Margitsziget","Várnegyed · Krisztinaváros","Víziváros · Batthyány tér","Margit körút · Rózsadomb","Gellérthegy · Tabán","Csörsz utca · Gesztenyés-kert","Svábhegy · Normafa","Széchenyi-hegy · Fogaskerekű","Farkasrét · Farkas-völgy","Sasad · Sas-hegy","Gazdagrét","Madárhegy · Rupp-hegy","Hosszúrét · Határ-árok","Kelenföld · Őrmező","Lágymányos · Infopark","Budaörs · áruházak"],"groups":[["V. · Belváros–Lipótváros",0,7],["XI. · Belső-Újbuda",8,13],["VI. · Terézváros",14,16],["VII. · Erzsébetváros",17,18],["VIII. · Józsefváros",19,22],["IX. · Ferencváros",23,25],["Vár és Észak-Buda",28,30],["Hegyvidék és a budai hegyek",32,35],["Dél-Buda · Sasadtól az Infoparkig",36,41]],"buildings":[[6682,-678,-2281,29,0,0,1,2,[[-6883,-22736,-6829,-22744,-6797,-22580,-6736,-22592,-6743,-22631,-6709,-22636,-6682,-22622,-6639,-22622,-6637,-22647,-6711,-22721,-6749,-22781,-6786,-22866,-6948,-23685,-7077,-23668]],0,0],[7740,-648,-2135,27,0,0,1,2,[[-6517,-21289,-6432,-21299,-6446,-21415,-6531,-21405]],0,0],[7797,-708,-2437,29,0,3,1,2,[[-7155,-24451,-7127,-24277,-7003,-24297,-7031,-24471]],0,0],[7933,-674,-2246,29,0,0,1,2,[[-6761,-22399,-6693,-22412,-6713,-22516,-6781,-22503]],0,0],[8035,-660,-2246,27,0,0,1,2,[[-6669,-22483,-6658,-22422,-6540,-22443,-6551,-22504]],0,0]],"pins":[],"context":[[-6183,-24264,-6123,-24250,-6117,-24275,-6178,-24288]],"streets":[[4,[-5775,-24264,-5777,-24359,-5779,-24476,-5768,-24814,-5724,-25098,-5685,-25263,-5601,-25447,-5585,-25468,-5452,-25642,-5373,-25881,-5356,-25940,-5036,-26964,-4980,-27197,-4881,-28137,-4837,-29042,-4837,-29167,-4834,-29263,-4643,-29922,-4510,-30353,-4467,-30554,-4444,-30772,-4428,-31374,-4404,-31594,-4360,-31832,-4304,-31999,-4233,-32163,-4178,-32289,-4098,-32505,-4030,-32700,-3948,32571,-3858,32263,-3771,31907,-3689,31616,-3578,31276,-3414,30829,-3369,30730,-3347,30684,-3312,30609,-3226,30428,-3142,30235,-3097,30130,-2924,29617,-2750,29011,-2533,28273,-2380,27765,-2261,27483,-2119,27147,-2116,27143,-1796,26565,-1526,25928,-1442,25782,-1257,25593,-1038,25394,-941,25258,-877,25074,-831,24786,-815,24721,-782,24590,-742,24346]],[20,[-5728,-23653,-5768,-23808]],[14,[-9120,-18593,-9109,-18643,-9079,-18772,-9026,-19001,-9004,-19172,-8992,-19257,-8986,-19326,-8962,-19558,-8953,-19769,-8954,-19985,-8968,-20332]],[14,[-9012,-20823,-9024,-20943,-9049,-21149,-9095,-21418,-9142,-21683,-9248,-22207]],[13,[-5768,-23808,-5816,-23927,-5915,-24188]],[8,[-5298,-24061,-5312,-24123,-5340,-24180]],[8,[-5505,-24300,-5578,-24309,-5651,-24298]],[4,[-9180,-20362,-9167,-20018]],[4,[-6596,-20263,-6425,-20264,-6366,-20244,-6329,-20227,-6281,-20205]],[20,[-5962,-22290,-5735,-23298,-5715,-23506,-5728,-23653]],[14,[-9173,-19903,-9160,-19896,-9129,-19861,-9110,-19830,-9098,-19796,-9090,-19755]],[5,[-5988,-22160,-5931,-22147,-5874,-22139,-5829,-22161,-5766,-22211,-5724,-22251,-5685,-22288,-5622,-22336]],[5,[-8933,-20948,-8928,-20874]],[5,[-9072,-20377,-9131,-20374]],[4,[-9178,-20410,-9131,-20374]],[4,[-9072,-20377,-9103,-20717,-9144,-20713]],[7,[-9248,-22207,-9290,-22172,-9306,-22144,-9307,-22106,-9129,-21195,-9078,-20873,-9062,-20842,-9042,-20828,-9012,-20823]],[4,[-9104,-20012,-9129,-19993,-9159,-19970]],[4,[-8933,-20948,-8960,-20947,-9024,-20943]],[5,[-9034,-20015,-9104,-20012]],[4,[-9770,-19972,-9563,-20017,-9472,-20055,-9457,-20056,-9252,-20059,-6529,-20134,-6435,-20121,-6326,-20073,-4102,-18949,-3758,-18761]],[20,[-5962,-24315,-6039,-24528,-6064,-24635,-6074,-24757,-6064,-24903,-6005,-25358,-5917,-25874,-5874,-26091,-5791,-26445,-5659,-27004,-5381,-28152,-5094,-29338,-4627,-31188,-4455,-31892,-4392,-32103,-4357,-32204,-4321,-32308,-4080,32517,-3514,30804,-3376,30386,-3105,29580,-2707,28359,-2665,28237,-2582,27983,-2564,27937]],[8,[-5651,-24298,-5775,-24264,-5915,-24188]],[8,[-5728,-23653,-5608,-23710,-5554,-23736,-5441,-23785]],[4,[-6725,-21596,-6970,-21561]],[4,[-9437,-22366,-9338,-21844,-9319,-21753,-9273,-21527,-9226,-21257,-9172,-20930,-9163,-20869]],[4,[-9163,-20869,-9190,-20881,-9215,-20887,-9269,-20891,-9314,-20888,-9424,-20870,-9510,-20850,-9529,-20846,-9603,-20850]],[5,[-6091,-22181,-6116,-22191,-6169,-22254,-6290,-22440]],[4,[-6390,-22549,-6515,-22607,-6678,-22577,-6839,-22527,-6856,-22525]],[4,[-6169,-21001,-6129,-21014,-6083,-21044,-6040,-21075,-5990,-21132,-5974,-21171,-5947,-21241,-5889,-21410,-5856,-21539,-5772,-21855,-5701,-22095,-5622,-22336,-5510,-22607,-5387,-22864,-5128,-23430,-4878,-23957,-4540,-24675,-4486,-24791,-4363,-25048,-4273,-25239,-4252,-25285,-4215,-25372,-4182,-25445,-4141,-25513,-4114,-25550,-4094,-25579,-4048,-25643,-4006,-25711,-3946,-25830,-3722,-26270,-3628,-26463,-3508,-26709,-3321,-27097,-3153,-27492,-2947,-27903,-2830,-28165,-2811,-28209,-2738,-28371,-2708,-28438,-2656,-28552,-2602,-28679,-2392,-29175,-2271,-29464,-2128,-29806,-1952,-30232,-1715,-30820,-1500,-31340,-1291,-31886,-1237,-32018,-1079,-32451,-869,32495,-861,32472,-777,32205,-688,31925,-525,31453,-326,30873,-163,30367,32,29720,153,29291,292,28803,371,28547,524,27953,566,27791,602,27660,696,27328,804,26861,860,26601,935,26256,1076,25502,1192,24974,1225,24825,1333,24105,1377,23765,1412,23494,1475,22966,1500,22768,1533,22509,1610,21947,1613,21923,1670,21470,1696,21241,1721,21007,1744,20762,1749,20722,1750,20687,1746,20664,1738,20615,1630,20584,1379,20512,1215,20456]],[8,[-5340,-24180,-5411,-24255,-5505,-24300]],[8,[-5441,-23785,-5357,-23855,-5307,-23952,-5298,-24061]],[4,[-4780,-25136,-4813,-25057,-4937,-24739,-5138,-24414,-5221,-24292,-5263,-24238,-5307,-24204]],[4,[-9163,-20869,-9144,-20713,-9135,-20603,-9130,-20563,-9137,-20529,-9151,-20495,-9165,-20467,-9175,-20434,-9178,-20410]],[4,[-5269,-24596,-5138,-24414]],[4,[-5505,-24300,-5495,-24348,-5451,-24555]],[8,[-5962,-24315,-6041,-24308,-6072,-24308,-6188,-24333,-6511,-24424,-6557,-24418]],[4,[-6250,-21214,-6253,-21160,-6396,-20447,-6414,-20429]],[4,[-6250,-21214,-6248,-21370,-6215,-21509]],[4,[-6150,-21192,-6089,-21354,-6052,-21509,-6020,-21684]],[4,[-7343,-25829,-7305,-25428,-7285,-25215,-7221,-24477,-7102,-23690,-6856,-22525,-6840,-22457,-6643,-21607,-6611,-21469,-6564,-21213,-6511,-21144,-6475,-21114,-6440,-21088,-6378,-21049,-6321,-21024]],[4,[-9199,-19805,-9173,-19903,-9159,-19970]],[4,[-9222,-19215,-9207,-19251,-9194,-19277,-9186,-19296,-9180,-19314,-9185,-19419]],[4,[-9185,-19419,-9183,-19430,-9175,-19481,-9179,-19515,-9191,-19547,-9208,-19596]],[4,[-9185,-19419,-9162,-19417,-9153,-19698,-9163,-19739,-9199,-19805]],[4,[-9456,-13280,-9448,-13326,-9442,-14146,-9438,-15329,-9426,-16555,-9424,-16868,-9415,-17025,-9394,-17383,-9392,-17415,-9376,-17558,-9372,-17624,-9339,-17887,-9217,-18718,-9189,-19036,-9184,-19091,-9173,-19226,-9162,-19417]],[4,[-6321,-21024,-6231,-21005,-6169,-21001]],[20,[-6038,-21950,-5988,-22160,-5962,-22290]],[14,[-6038,-21950,-6068,-21883,-6112,-21789,-6131,-21726]],[14,[-6201,-21203,-6128,-21335,-6112,-21395,-6043,-21706]],[14,[-6043,-21706,-6035,-21754,-6033,-21847,-6038,-21950]],[14,[-9090,-19755,-9098,-19415,-9107,-19215,-9123,-19015,-9136,-18884,-9139,-18735,-9127,-18626,-9120,-18593]],[4,[-5307,-24204,-5340,-24180]],[4,[-6301,-20407,-6305,-20434,-6174,-21147,-6150,-21192]],[4,[-5307,-24204,-5345,-24256,-5408,-24304,-5471,-24339,-5495,-24348,-5551,-24359,-5607,-24365,-5671,-24362,-5777,-24359]],[4,[-5724,-22251,-5717,-22279,-5576,-22620,-5205,-23446,-4925,-24045,-4803,-24306,-4624,-24709,-4552,-24873,-4356,-25271,-4327,-25347,-4318,-25398,-4317,-25434]],[4,[-5272,-23965,-4925,-24045]],[20,[-5915,-24188,-5962,-24315]],[4,[-6020,-21684,-5985,-21807,-5973,-21930,-5931,-22147,-5843,-22523,-5754,-22932,-5704,-23219,-5682,-23305,-5647,-23402,-5601,-23498,-5541,-23593,-5484,-23666,-5435,-23716,-5388,-23763,-5341,-23815,-5304,-23857,-5291,-23885,-5277,-23930,-5272,-23965,-5268,-23986,-5268,-24049,-5274,-24102,-5290,-24172,-5307,-24204]],[4,[-6215,-21509,-6168,-21690,-6133,-21812,-6093,-21960,-6043,-22171,-5954,-22586,-5832,-23236,-5819,-23300,-5805,-23394,-5799,-23501,-5807,-23610,-5841,-23774,-5885,-23905,-5984,-24137,-6041,-24308,-6102,-24488,-6121,-24586,-6134,-24677,-6136,-24774,-6134,-24843,-6130,-24909,-6076,-25336]],[4,[-9914,-26236,-9861,-25798,-9811,-25452,-9769,-25224,-9721,-24968,-9648,-24614,-9590,-24327,-9502,-23894,-9435,-23558,-9390,-23316,-9302,-22880,-9215,-22437,-9188,-22311,-9115,-21966,-9068,-21697,-9013,-21384,-8976,-21134,-8960,-20947]],[5,[-9188,-22311,-9075,-22330]],[5,[-9068,-21697,-8950,-21718]],[14,[-6131,-21726,-6202,-21416,-6208,-21287,-6201,-21203]],[5,[-8912,-19440,-8919,-19364]],[4,[-8912,-19440,-8938,-19442,-8956,-19253]],[4,[-6725,-21596,-6643,-21607]],[4,[-6366,-22524,-6202,-22561,-6134,-22579,-5954,-22586]],[4,[-6724,-22634,-6678,-22577]],[4,[-6290,-22440,-6366,-22524,-6390,-22549]],[4,[-5988,-22160,-6043,-22171,-6091,-22181]],[14,[-8968,-20332,-8977,-20450,-9012,-20823]],[14,[-9256,-19949,-9173,-19903]],[4,[-9034,-20015,-9035,-20380,-9072,-20377]],[4,[-9035,-20380,-9039,-20481,-9062,-20730,-9066,-20744,-9072,-20754,-9083,-20758,-9110,-20757,-9062,-20842]],[4,[-9159,-19970,-9167,-20018]],[4,[-9178,-20410,-9180,-20391,-9180,-20362]],[4,[-9051,-19264,-9036,-19567,-9034,-19804,-9034,-20015]],[4,[-8912,-19206,-8938,-19209,-8933,-19251,-8956,-19253]]],"shore":[[95,-3080,-935],[95,-3070,-945],[95,-3060,-945],[95,-3050,-945],[85,-3040,-945],[75,-3030,-945],[75,-3020,-955],[75,-3010,-965],[65,-3000,-965],[55,-2990,-965],[55,-2980,-965],[55,-2970,-965],[55,-2960,-965],[55,-2950,-965],[45,-2940,-965],[35,-2930,-965],[35,-2920,-975],[35,-2910,-985],[25,-2900,-985],[15,-2890,-985],[15,-2880,-985],[15,-2870,-985],[5,-2860,-985],[-5,-2850,-985],[-5,-2840,-985],[-6,-2830,-985],[-15,-2820,-985],[-24,-2810,-985],[-25,-2800,-985],[-25,-2790,-985],[-26,-2780,-985],[-27,-2770,-985],[-39,-2760,-985],[-48,-2750,-984],[-51,-2740,-984],[-56,-2730,-984],[-72,-2720,-983],[-79,-2710,-983],[-86,-2700,-982],[-95,-2690,-982],[-102,-2680,-981],[-108,-2670,-980],[-114,-2660,-980],[-119,-2650,-978],[-123,-2640,-977],[-126,-2630,-977],[-129,-2620,-976],[-132,-2610,-975],[-134,-2600,-974],[-135,-2590,-973],[-136,-2580,-973],[-136,-2570,-972],[-136,-2560,-972],[-140,-2550,-972],[-145,-2540,-970],[-150,-2530,-968],[-155,-2520,-966],[-160,-2510,-964],[-165,-2500,-962],[-170,-2490,-960],[-176,-2480,-958],[-181,-2470,-956],[-186,-2460,-954],[-192,-2450,-952],[-198,-2440,-950],[-202,-2430,-948],[-209,-2420,-946],[-214,-2410,-944],[-219,-2400,-942],[-225,-2390,-940],[-230,-2380,-937],[-235,-2370,-935],[-240,-2360,-933],[-245,-2350,-931],[-250,-2340,-929],[-254,-2330,-927],[-259,-2320,-925],[-264,-2310,-924],[-269,-2300,-922],[-272,-2290,-920],[-278,-2280,-918],[-282,-2270,-916],[-288,-2260,-915],[-291,-2250,-913],[-296,-2240,-911],[-301,-2230,-909],[-306,-2220,-907],[-310,-2210,-905],[-315,-2200,-904],[-320,-2190,-902],[-325,-2180,-899],[-329,-2170,-898],[-333,-2160,-899],[-337,-2150,-899],[-340,-2140,-898],[-345,-2130,-896],[-349,-2120,-895],[-352,-2110,-893],[-356,-2100,-892],[-360,-2090,-892],[-364,-2080,-890],[-368,-2070,-890],[-372,-2060,-890],[-375,-2050,-890],[-380,-2040,-890],[-384,-2030,-890],[-387,-2020,-890],[-391,-2010,-890],[-395,-2000,-890],[-399,-1990,-888],[-403,-1980,-887],[-406,-1970,-887],[-409,-1960,-887],[-410,-1950,-889],[-413,-1940,-890],[-416,-1930,-890],[-420,-1920,-890],[-423,-1910,-891],[-426,-1900,-893],[-430,-1890,-894],[-432,-1880,-895],[-435,-1870,-897],[-438,-1860,-898],[-441,-1850,-900],[-442,-1840,-901],[-444,-1830,-903],[-446,-1820,-905],[-448,-1810,-906],[-450,-1800,-908],[-452,-1790,-909],[-454,-1780,-911],[-455,-1770,-912],[-457,-1760,-914],[-458,-1750,-919],[-460,-1740,-921],[-458,-1730,-922],[-459,-1720,-922],[-461,-1710,-922],[-462,-1700,-923],[-464,-1690,-925],[-465,-1680,-925],[-467,-1670,-925],[-469,-1660,-925],[-470,-1650,-925],[-472,-1640,-925],[-473,-1630,-925],[-475,-1620,-925],[-477,-1610,-925],[-478,-1600,-925],[-480,-1590,-925],[-481,-1580,-925],[-483,-1570,-925],[-485,-1560,-925],[-486,-1550,-925],[-488,-1540,-925],[-489,-1530,-925],[-491,-1520,-925],[-492,-1510,-925],[-494,-1500,-925],[-495,-1490,-925],[-497,-1480,-925],[-498,-1470,-925],[-500,-1460,-925],[-501,-1450,-925]],"islands":[[-695,-3080,-155],[-705,-3070,-165],[-705,-3060,-165],[-705,-3050,-165],[-705,-3040,-165],[-705,-3030,-165],[-715,-3020,-175],[-725,-3010,-185],[-725,-3000,-185],[-725,-2990,-185],[-725,-2980,-195],[-725,-2970,-205],[-725,-2960,-205],[-725,-2950,-205],[-735,-2940,-215],[-745,-2930,-225],[-745,-2920,-225],[-745,-2910,-225],[-745,-2900,-225],[-745,-2890,-225],[-745,-2880,-235],[-745,-2870,-245],[-745,-2860,-245],[-745,-2850,-245],[-745,-2840,-255],[-745,-2830,-264],[-745,-2820,-265],[-746,-2810,-266],[-755,-2800,-275],[-764,-2790,-284],[-765,-2780,-286],[-765,-2770,-286],[-764,-2760,-287],[-764,-2750,-290],[-763,-2740,-304],[-763,-2730,-313],[-762,-2720,-318],[-761,-2710,-329],[-761,-2700,-339],[-760,-2690,-346],[-758,-2680,-353],[-757,-2670,-361],[-755,-2660,-366],[-753,-2650,-370],[-748,-2640,-375],[-745,-2630,-379],[-745,-2620,-382],[-745,-2610,-384],[-745,-2600,-385],[-745,-2590,-387],[-745,-2580,-387],[-745,-2570,-388],[-745,-2560,-388],[-745,-2550,-391],[-743,-2540,-396],[-742,-2530,-401],[-741,-2520,-405],[-740,-2510,-410],[-739,-2500,-415],[-738,-2490,-420],[-737,-2480,-425],[-736,-2470,-430],[-735,-2460,-434],[-734,-2450,-439],[-732,-2440,-444],[-732,-2430,-449],[-730,-2420,-454],[-730,-2410,-459],[-728,-2400,-463],[-727,-2390,-468],[-727,-2380,-472],[-725,-2370,-476],[-723,-2360,-481],[-721,-2350,-485],[-719,-2340,-490],[-717,-2330,-494],[-715,-2320,-498],[-713,-2310,-502],[-711,-2300,-506],[-708,-2290,-511],[-706,-2280,-515],[-704,-2270,-520],[-702,-2260,-524],[-700,-2250,-528],[-697,-2240,-532],[-695,-2230,-537],[-693,-2220,-541],[-691,-2210,-545],[-688,-2200,-550],[-686,-2190,-554],[-684,-2180,-559],[-681,-2170,-562],[-679,-2160,-566],[-677,-2150,-570],[-674,-2140,-574],[-672,-2130,-578],[-670,-2120,-581],[-667,-2110,-585],[-665,-2100,-589],[-661,-2090,-594],[-656,-2080,-601],[-650,-2070,-609],[-645,-2060,-619]],"parks":[[-2476,-32767,-3179,-32767,-4094,-32767,-5092,-32767,-5194,-32767,-5578,-32767,-6103,-32767,-6799,-31358,-7237,-29854,-7370,-29410,-7495,-28539,-7585,-27534,-7585,-26747,-7405,-25143,-7256,-23712,-7012,-22565,-6646,-20975,-6436,-20566,-6362,-20506,-6185,-20592,-5920,-20915,-5591,-21785,-4661,-23937,-4051,-25208,-2664,-28092,-2645,-28136,-2118,-29403,-1131,-31768,-221,-32767,450,-32767,1102,-32767,1522,-32767,1838,-32767,1910,-32767,2073,-32767,2141,-32767,2175,-32767,2120,-32767,1824,-32767,1301,-32767,848,-32767,-92,-32767,-178,-32767,-965,-32767,-1754,-32767]],"lakes":[],"lake":[-7760,20867,-7809,20930,-7817,20972,-7868,21091,-7886,21195,-7907,21312,-7936,21412,-7964,21517,-7964,21605,-7971,21722,-7981,21774,-8011,21800,-8029,21860,-8103,22192,-8122,22242,-8164,22301,-8198,22363,-8229,22543,-8232,22625,-8198,22689,-8143,22746,-8025,22798,-7949,22801,-7828,22738,-7651,22564,-7608,22507,-7586,22452,-7558,22356,-7538,22235,-7532,22162,-7534,22023,-7535,21878,-7518,21701,-7440,21321,-7422,21162,-7397,21070,-7386,20976,-7415,20924,-7491,20875,-7605,20837,-7696,20827],"route":[9127,1333,1330,1331,1620,9129,1335,6762,8895,1622,1623,6763,10715],"routeName":"Kossuth Lajos utca","bridges":[[[-404.4,-338.8],[-841.78,-213.7]],[[63.8,484.7],[-380.4,711.7]],[[353,1096.35],[86.05,1298.95]],[[-310.1,-1856.25],[-644,-2026.1],[-1012.6,-2013.95]],[[666,2102.3],[1131.1,1769.6]],[[909,3072],[1402,3089]],[[-638,-2033],[-620,-2120]]],"recent":[28,29,30,31,8241,8616,8617,9125,10535,10536,10540],"south":[835,824,825,186,10679,8857,146,10583,1231,168,10590,8536,7312,10761,4801],"local":0,"extent":[-918,-2647,-438,-1925],"strings":["Schulek Frigyes sétány környéke","","Térképi alaprajz, automatikusan előállított homlokzat.","Víziváros · Batthyány tér környéke"]}</script>
+<script>(()=>{
+'use strict';
+const $=s=>document.querySelector(s),data=JSON.parse($('#data').textContent);
+const {zones,groups,shore,recent,bridges,pins,strings,districts}=data;
+const local=data.local!=null;
+const currentDistrict=()=>districts.find(d=>d.id===data.local||!local&&d.slug===location.hash.slice(1).toLowerCase());
+let district=currentDistrict();
+const buildings=data.buildings.map(([id,x,z,zone,stage,n,a,d,rr,district,sub])=>({id,x,z,zone,stage,district,sub,name:strings[n],addr:strings[a],note:strings[d],rr}));
+delete data.buildings;$('#data').remove();
+const canvas=$('#map'),ctx=canvas.getContext('2d'),mini=$('#mini'),mc=mini.getContext('2d');
+const stages=['Alapmodell','Részben kidolgozott','Egyedi épület','Látnivaló'],colors=['#a9b5b6','#c78032','#00675d'];
+const embedded=window.parent!==window,byId=new Map(),plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+const send=payload=>{if(embedded)parent.postMessage({atlas:payload},location.origin)};
+const path=(rings,close=true)=>{
+  const p=new Path2D();
+  for(const ring of rings){
+    p.moveTo(ring[0]/10,ring[1]/10);
+    for(let i=2;i<ring.length;i+=2)p.lineTo(ring[i]/10,ring[i+1]/10);
+    if(close)p.closePath();
+  }
+  return p;
+};
+for(const b of buildings){
+  byId.set(b.id,b);
+  b.key=plain([b.name,b.addr].join(' '));
+  const xy=b.rr[0];
+  b.box=[Infinity,Infinity,-Infinity,-Infinity];
+  for(let i=0;i<xy.length;i++){
+    const k=i%2,v=xy[i]/10;
+    b.box[k]=Math.min(b.box[k],v);b.box[k+2]=Math.max(b.box[k+2],v);
+  }
+}
+for(const p of pins){
+  p.key=plain(p.name);p.box=[p.x-22,p.z-22,p.x+22,p.z+22];byId.set(p.id,p);
+}
+const places=[...pins].sort((a,b)=>a.name.localeCompare(b.name,'hu'));
+const ordered=[...buildings].sort((a,b)=>a.zone-b.zone||a.z-b.z||a.x-b.x);
+const shape=b=>b.p??=path(b.rr);
+let order,queue,work,border;
+const extent=data.extent||[-9320,-3080,3620,5620];
+const cells=new Map();
+for(const b of buildings){
+  const k=Math.floor(b.x/320)*1024+Math.floor(b.z/320);
+  if(!cells.has(k))cells.set(k,[]);
+  cells.get(k).push(b);
+}
+const overview=document.createElement('canvas'),oc=overview.getContext('2d');
+// Keep the low-zoom backing store small, especially alongside the 3D canvas.
+const factor=Math.min(.161,(matchMedia('(pointer:coarse)').matches?920:1900)/(extent[2]-extent[0]));
+overview.width=Math.ceil((extent[2]-extent[0])*factor);overview.height=Math.ceil((extent[3]-extent[1])*factor);
+const miniScale=Math.min(298/(extent[2]-extent[0]),206/(extent[3]-extent[1]));
+const miniX=152-(extent[0]+extent[2])*miniScale/2,miniY=106-(extent[1]+extent[3])*miniScale/2;
+let dirty=true,drawnPins=[],areaLabels=[],framed=null;
+function nearby(){
+  const arr=[];
+  const xx=width/scale/2+310,zz=height/scale/2+310;
+  for(let i=Math.floor((cx-xx)/320);i<=Math.floor((cx+xx)/320);i++)
+    for(let j=Math.floor((cz-zz)/320);j<=Math.floor((cz+zz)/320);j++){
+      const group=cells.get(i*1024+j);if(!group)continue;
+      for(const b of group){
+        const [x,z,u,v]=b.box;
+        if((x-cx)*scale<=width/2&&(u-cx)*scale>= -width/2&&(z-cz)*scale<=height/2&&(v-cz)*scale>= -height/2)arr.push(b);
+      }
+    }
+  return arr;
+}
+const streets=[[],[],[]];
+for(const [w,r] of data.streets)streets[w<7?0:w<14?1:2].push(r);
+const roads=streets.map(s=>path(s,false)),outside=path(data.context);
+const water=new Path2D();
+if(shore.length)water.moveTo(...shore[0].slice(0,2));
+for(const [x,z] of shore)water.lineTo(x,z);
+for(let i=shore.length-1;i>=0;i--)water.lineTo(shore[i][2],shore[i][1]);
+water.closePath();
+const islands=new Path2D();
+for(const [x,z] of data.islands)islands.lineTo(x,z);
+for(let i=data.islands.length-1;i>=0;i--)islands.lineTo(data.islands[i][2],data.islands[i][1]);
+islands.closePath();
+const greens=path(data.parks),ponds=path([data.lake,...data.lakes]);
+const cities=[
+  [88,-330,'Belváros',4],[-1260,-529,'Budai Vár',28],[-460,1126,'Gellérthegy',31],
+  [-510,2080,'Újbuda',11],[600,2650,'Infopark',41],[-4050,2930,'Gazdagrét',37],
+  [-5430,550,'Széchenyi-hegy',34],[-2400,704,'MOM Park',32],[2320,-2110,'Városliget',26],
+  [1930,780,'Józsefváros',21],[1670,2160,'Ferencváros',24],[905,-1200,'Terézváros',14],
+  [1810,-700,'Erzsébetváros',18],[-6220,-735,'Normafa',33],[-7980,4540,'Budaörs',42],
+  [-6150,4650,'Budaörsi uszoda',42],[-2410,3630,'Kelenföld',40],[-4700,3420,'Madárhegy',38],
+  [-3100,2170,'Sasad',36],[-3850,1380,'Farkasrét',35],[-114,-1920,'Újlipótváros',27],
+  [-1360,-1770,'Margit körút',30],[-4160,3720,'Hosszúrét',39]
+];
+const labels=[
+  [-375,2109,'Móricz Zsigmond körtér'],[107,1443,'Szent Gellért tér'],[-828,2144,'Feneketlen-tó'],
+  [-81,2057,'Lágymányosi utca',.33],[24,2015,'Kende utca',-1.34],[-60,1872,'Bartók Béla út',-.79],
+  [-384,2412,'Újbuda-központ'],[-934,2349,'Kosztolányi Dezső tér'],[-89,2180,'Karinthy Frigyes út',.34],
+  [-339,-1335,'Kossuth Lajos tér'],[-128,-775,'Szabadság tér'],[22,-185,'Erzsébet tér'],
+  [222,-110,'Deák Ferenc tér'],[-89,-9,'Vörösmarty tér'],[274,377,'Ferenciek tere'],
+  [566,484,'Károlyi-kert'],[431,1048,'Fővám tér'],[597,241,'Astoria'],
+  [438,304,'Kossuth Lajos utca',-.36],[92,463,'Szabad sajtó út',-.45],
+  [373,488,'Károlyi utca',.95],[183,212,'Petőfi Sándor utca',1.14],
+  [590,155,'Károly körút',1.05],[670,464,'Múzeum körút',1.22],
+  [188,667,'Váci utca',1.22],[571,920,'Vámház körút',-.61],
+  [222,-843,'Bajcsy-Zsilinszky út',-1.55],[-104,-1750,'Szent István körút',.48]
+];
+const parks=[[-108,-808,74,114,-.2],[32,-196,74,58,-.16],[568,486,47,83,-.47],[-73,-1210,63,61,0]];
+let width=1,height=1,dpr=1,cx=240,cz=374,scale=1,selected=null,filter=-1,phase='',zone=-1,rows=[],visible=new Set(),pending=false;
+const fmt=n=>n.toLocaleString('hu-HU');
+const inDistrict=b=>!district||district.id===b.district;
+const inArea=b=>zone===-1||zone===(district?b.sub:b.zone)||zone<=-2&&b.zone>=groups[-zone-2][1]&&b.zone<=groups[-zone-2][2];
+const inScope=b=>inDistrict(b)&&inArea(b);
+const getScope=()=>buildings.filter(inScope);
+function baseMap(ctx,s,items,overview){
+  ctx.fillStyle='#d5e0c3';
+  for(const [x,z,u,v,a] of parks){ctx.save();ctx.translate(x,z);ctx.rotate(a);ctx.fillRect(-u,-v,u*2,v*2);ctx.restore()}
+  ctx.fill(greens);ctx.lineJoin='round';ctx.lineCap='round';
+  for(let j=0;j<roads.length;j++){
+    if(!j&&s<.39)continue;
+    ctx.strokeStyle='#fffef6';ctx.lineWidth=[4,8,12][j];ctx.stroke(roads[j]);
+  }
+  // Let the river fade beyond the last navigable bridge, outside the survey.
+  const river=ctx.createLinearGradient(0,-2970,0,3910);
+  for(const [t,c] of [[0,'#9fcad100'],[.076,'#9fcad1'],[.912,'#9fcad1'],[1,'#9fcad100']])river.addColorStop(t,c);
+  ctx.fillStyle=river;ctx.fill(water);ctx.fillStyle='#9fcad1';ctx.fill(ponds,'evenodd');
+  ctx.fillStyle='#d5e0c3';ctx.fill(islands);
+  for(const line of bridges){
+    ctx.beginPath();for(const [x,z] of line)ctx.lineTo(x,z);
+    for(const [w,c] of [[22,'#acb8af'],[18,'#fffdf3']]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke()}
+  }
+  ctx.fillStyle='#deded3';ctx.fill(outside);
+  for(const b of items){
+    const show=visible.has(b.id);
+    ctx.fillStyle=show?colors[b.stage]:phase==='pins'?'#bcc7bf':'#d6d7ce';
+    // The overview is painted once per filter. Retain paths only for close-up hit testing.
+    ctx.fill(overview?path(b.rr):shape(b),'evenodd');
+    if(!overview){
+      if(s>.4){ctx.strokeStyle='#fbf8ef';ctx.lineWidth=Math.min(.91,.82/s);ctx.stroke(b.p)}
+      if(show&&work.has(b.id)){
+        ctx.strokeStyle='#ad3345';ctx.lineWidth=Math.min(3,1.8/s);ctx.stroke(b.p);
+      }
+    }
+  }
+}
+function render(){
+  pending=false;
+  const s=scale,W=width,H=height;
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#efece0';ctx.fillRect(0,0,W,H);
+  ctx.save();ctx.translate(W/2,H/2);ctx.scale(s,s);ctx.translate(-cx,-cz);
+  if(dirty){
+    dirty=false;
+    oc.resetTransform();oc.clearRect(0,0,overview.width,overview.height);
+    oc.setTransform(factor,0,0,factor,-extent[0]*factor,-extent[1]*factor);
+    baseMap(oc,factor,buildings,true);
+  }
+  const items=s<.17?[]:nearby();
+  if(s<.17)ctx.drawImage(overview,extent[0],extent[1],overview.width/factor,overview.height/factor);
+  else baseMap(ctx,s,items,false);
+  if(border){
+    // Fade the context outside the selected district. Keep streets readable across borders.
+    ctx.save();
+    const mask=new Path2D(border);
+    mask.rect(cx-W/s,cz-H/s,2*W/s,2*H/s);
+    ctx.fillStyle=local?'#efece0de':'#efece06b';ctx.fill(mask,'evenodd');
+    ctx.setLineDash([6/s,4/s]);ctx.strokeStyle='#215959b3';ctx.lineWidth=1.5/s;ctx.stroke(border);ctx.restore();
+  }
+  if(selected?.rr){
+    shape(selected);
+    ctx.strokeStyle='#fff9eb';ctx.lineWidth=6/s;ctx.stroke(selected.p);
+    ctx.strokeStyle='#142d39';ctx.lineWidth=2.8/s;ctx.stroke(selected.p);
+  }
+  ctx.restore();
+  // Cartographic labels stay legible in screen pixels and share a collision list.
+  const occupied=[[138,32,138,32],[W-36,60,35,60]];
+  if(W<=740)occupied.push([90,112,90,58]);
+  else if(mini.clientWidth)occupied.push([W-95,H-94,94,83]);
+  function label(x,z,name,angle=0,kind='street',area=-1){
+    const a=W/2+(x-cx)*s,b=H/2+(z-cz)*s;
+    if(a<0||a>W||b<0||b>H)return;
+    const main=kind==='name'||kind==='area',river=kind==='river';
+    ctx.font=main?'600 12px "Avenir Next",sans-serif':river?'italic 21px Georgia':'italic 14px Georgia';
+    const w=ctx.measureText(name).width*.5+7,h=12;
+    const u=Math.abs(w*Math.cos(angle))+Math.abs(h*Math.sin(angle)),v=Math.abs(w*Math.sin(angle))+Math.abs(h*Math.cos(angle));
+    if(a<u||b<v||a+u>W||b+v>H||occupied.some(([X,Y,U,V])=>Math.abs(X-a)<U+u&&Math.abs(Y-b)<V+v))return;
+    if(kind==='area')areaLabels.push({a,b,u,v,x,z,area});
+    occupied.push([a,b,u,v]);ctx.save();ctx.translate(a,b);ctx.rotate(angle);
+    ctx.lineJoin='round';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.lineWidth=main?4:3;ctx.strokeStyle=river?'#9fcad1':'#fffdf4f2';ctx.strokeText(name,0,0);
+    ctx.fillStyle=main?'#153a3e':river?'#377682':'#546761';ctx.fillText(name,0,0);ctx.restore();
+  }
+  areaLabels=[];drawnPins=[];
+  if(s>.18)for(const z of [-1260,-370,212,688,1024]){
+    const crossing=shore.find(t=>t[1]>=z);
+    if(!crossing||shore[0][1]>z)continue;
+    const [x,,a]=crossing;label((x+a)/2,z,'D u n a',z<-800?-1.5:z>470?1:1.28,'river');
+  }
+  if(selected&&phase!=='route'){
+    const above=selected.stage===3?22:Math.min(height*.21,(selected.z-selected.box[1])*s+16);
+    label(selected.x,selected.z-above/s,selected.name,0,'name');
+  }
+  for(const b of queue)if(visible.has(b.id)){
+    const x=W/2+(b.x-cx)*s,z=H/2+(b.z-cz)*s;
+    if(phase==='route'||(b===queue[0]&&b!==selected)){
+      occupied.push([x,z,10,10]);
+      ctx.beginPath();ctx.arc(x,z,phase==='route'?8:5.7,0,2*Math.PI);
+      ctx.fillStyle=b===selected?'#142d39':'#b4374a';ctx.strokeStyle='white';ctx.lineWidth=1.5;ctx.fill();ctx.stroke();
+      if(phase==='route'&&s>.72){ctx.fillStyle='white';ctx.font='bold 10px sans-serif';ctx.textAlign='center';ctx.fillText(queue.indexOf(b)+1,x,z+3.5)}
+    }
+  }
+  $('#shortcuts').hidden=!!(district||s>=.055||selected||phase||zone!==-1||filter!==-1||$('#query').value);
+  if(s<.38&&!selected&&phase!=='pins'&&!$('#query').value){
+    if(district){
+      for(const [i,[x,z,n]] of district.areas.entries())if(zone===-1&&$('#area').querySelector('option[value="'+i+'"]'))label(x,z,n,0,'area',i);
+      if(s>.12)for(const [x,z,n] of district.labels)label(x,z,n,0,'area');
+    }else for(const [x,z,n,k] of cities)if(inArea({zone:k}))label(x,z,n,0,'area');
+  }
+  for(const b of pins){
+    if(!visible.has(b.id))continue;
+    const x=W/2+(b.x-cx)*s,z=H/2+(b.z-cz)*s;
+    if(x<0||z<0||x>W||z>H)continue;
+    if(selected!==b&&drawnPins.some(p=>Math.hypot(p.x-x,p.z-z)<(s<.3?11:15)))continue;
+    drawnPins.push({b,x,z});
+    ctx.beginPath();ctx.arc(x,z,selected===b?8:s<.3?3.7:5,0,2*Math.PI);
+    ctx.fillStyle=selected===b?'#ba4033':'#275772';ctx.strokeStyle='#fff';ctx.lineWidth=1.6;
+    ctx.fill();ctx.stroke();
+    if((s>.2||phase==='pins'&&s>.055)&&selected!==b)label(b.x,b.z-16/s,b.name,0,'name');
+  }
+  if(s>.25)for(const t of labels)if(!t[3]||s>1.25)label(...t);
+  if(district&&s>=.38)for(const [x,z,n] of district.labels)label(x,z,n);
+  if(s>.69)for(const b of items)if(b!==selected&&b.stage===2&&visible.has(b.id))label(b.x,b.z,b.name,0,'name');
+  if(s>2.65)for(const b of items)if(b!==selected&&visible.has(b.id)&&(!work.has(b.id)||phase!=='route'))label(b.x,b.z,b.addr||b.name,0,'name');
+  const step=[5,10,20,50,100,200,500,1000,2000,5000].find(k=>k*s>=43)||5000;
+  $('#distance').style.width=step*s+'px';$('#distance').textContent=step>=1000?step/1000+' km':step+' m';
+  if(mini.clientWidth){
+    mc.resetTransform();mc.clearRect(0,0,mini.width,mini.height);
+    mc.setTransform(miniScale,0,0,miniScale,miniX,miniY);
+    mc.drawImage(overview,extent[0],extent[1],overview.width/factor,overview.height/factor);
+    mc.strokeStyle='#ad3345';mc.lineWidth=3/miniScale;
+    mc.strokeRect(cx-W/(2*s),cz-H/(2*s),W/s,H/s);
+  }
+}
+function redraw(){if(!pending){pending=true;requestAnimationFrame(render)}}
+function fit(items){
+  if(!items.length||width<1||height<1)return;
+  framed=items;
+  // No large function argument lists on a mobile JS stack.
+  let x=Infinity,z=Infinity,X=-Infinity,Z=-Infinity;
+  for(const {box:[a,b,c,d]} of items){x=Math.min(x,a);z=Math.min(z,b);X=Math.max(X,c);Z=Math.max(Z,d)}
+  const top=height>=450&&width<=740?113:50;
+  scale=Math.max(.012,Math.min(4.1,(width-65)/(X-x+25),(height-top-24)/(Z-z+25)));
+  cx=(x+X)/2;cz=(z+Z)/2-(top-24)/2/scale;
+  redraw();
+}
+function zoom(x,y,ratio){
+  framed=null;
+  const next=Math.max(.012,Math.min(13,scale*ratio));
+  cx+=(x-width/2)*(1/scale-1/next);cz+=(y-height/2)*(1/scale-1/next);
+  scale=next;redraw();
+}
+function panel(on){document.body.classList.toggle('panel',on);$('#key').textContent=on?'Térkép':'Szűrés'}
+function select(b,focus=false){
+  selected=b;$('#detail').hidden=!b;
+  for(const el of $('#results').children)el.setAttribute('aria-current',String(+el.dataset.id===b?.id));
+  if(b){
+    $('#kind').innerHTML='<i class="dot s'+(b.stage===3?4:b.stage)+'"></i>'+stages[b.stage]+' · #'+b.id;
+    $('h2').textContent=b.name;$('#caption').textContent=b.note;
+    $('#address').textContent=b.addr||(district?.name??zones[b.zone]);
+    $('#fly').hidden=!embedded;
+    $('#steps').hidden=rows.length<2;
+    $('#steps small').textContent=(rows.indexOf(b)+1)+' / '+fmt(rows.length);
+    if(phase)$('#results [aria-current="true"]')?.scrollIntoView({block:'nearest'});
+    if(focus){
+      framed=null;
+      panel(false);
+      const span=Math.max(b.box[2]-b.box[0],b.box[3]-b.box[1]);
+      const normal=Math.min(3.55,Math.max(phase==='route'?2.35:1.3,width/280));
+      const room=Math.min(width*.80,height*(width<740?.43:.76));
+      scale=phase==='route'?normal:Math.min(room/Math.max(1,span),Math.max(normal,Math.min(7,74/span)));
+      cx=b.x;cz=b.z+(width<740?52:0)/scale;
+    }
+  }
+  redraw();send({id:b?.id??null,count:rows.length});
+}
+function update(){
+  dirty=true;
+  const scope=getScope(),count=[0,1,2].map(n=>scope.filter(b=>b.stage===n).length);
+  $('#tot').textContent=count[2]+' / '+fmt(scope.length);
+  const pct=100*count[2]/(scope.length||1);
+  $('#pct').textContent=pct.toLocaleString('hu-HU',{maximumFractionDigits:1})+'%';
+  $('#progress').style.width=pct+'%';$('#part').style.width=(100*count[1]/(scope.length||1))+'%';
+  const legend=$('#legend');legend.replaceChildren();
+  $('#quick').innerHTML='<div>'+count[2]+' / '+fmt(scope.length)+' egyedi</div>';
+  for(const k of [2,1,0]){
+    const b=document.createElement('button');
+    b.dataset.stage=k;b.setAttribute('aria-pressed',String(filter===k));
+    b.innerHTML='<i class="dot s'+k+'"></i>'+stages[k]+'<b>'+count[k]+'</b>';
+    b.disabled=!count[k];b.onclick=()=>{filter=filter===k?-1:k;phase='';update();fit(rows)};
+    legend.append(b);$('#quick').innerHTML+='<div><i class="dot s'+k+'"></i>'+stages[k]+'</div>';
+  }
+  $('#pin-layer').disabled=!places.some(inScope);
+  if(phase==='pins')$('#quick').textContent=fmt(places.filter(inScope).length)+' látnivaló';
+  else if(queue.some(inScope))$('#quick').innerHTML+='<div><i class="dot s3"></i>Következő ütem</div>';
+  if(zone>=0&&district){
+    const tag=document.createElement('strong');
+    tag.textContent=district.areas[zone][2];$('#quick').prepend(tag);
+  }
+  const terms=plain($('#query').value).split(/\s+/);
+  const match=b=>inScope(b)&&(filter===-1||b.stage===filter)
+    &&(phase==='south'?data.south.includes(b.id):phase==='recent'?recent.includes(b.id):phase==='route'?work.has(b.id):true)
+    &&terms.every(t=>b.key.includes(t)||t==='#'+b.id||(terms.length===1&&t===String(b.id)));
+  rows=phase==='pins'?places.filter(match):order.filter(match);
+  if(terms[0]&&phase!=='pins'&&filter===-1){
+    const extras=places.filter(p=>match(p)&&!rows.some(b=>p.key.includes(plain(b.name))||plain(b.name).includes(p.key)));
+    rows.push(...extras);
+  }
+  if(terms[0]){
+    const phrase=terms.join(' ');
+    const priority=b=>plain(b.name)===phrase?0:b.stage===2?1:b.stage===3?2:b.stage===1?3:4;
+    rows.sort((a,b)=>priority(a)-priority(b));
+  }
+  $('#pin-layer').setAttribute('aria-pressed',String(phase==='pins'));
+  if(phase==='south')rows.sort((a,b)=>data.south.indexOf(a.id)-data.south.indexOf(b.id));
+  if(terms.length>1&&/^\d+$/.test(terms.at(-1))){
+    const exact=b=>b.key.split(/\D+/).includes(terms.at(-1));
+    rows.sort((a,b)=>Number(exact(b))-Number(exact(a)));
+  }
+  visible=new Set(rows.map(b=>b.id));
+  $('#count').textContent=fmt(rows.length)+' találat';
+  $('#results').replaceChildren();$('#results').scrollTop=0;
+  let index=0;
+  function more(){
+    for(const end=Math.min(rows.length,index+55);index<end;index++){
+      const b=rows[index],el=document.createElement('button');
+      el.dataset.id=b.id;
+      const name=document.createElement('span');name.textContent=b.name;
+      el.innerHTML='<i class="dot s'+(b.stage===3?4:b.stage)+'"></i>';
+      if(zone===-1&&!phase&&b.name.endsWith('környéke')){
+        const sub=document.createElement('small');sub.className='extra';sub.textContent=(district?.areas[b.sub]?.[2]??district?.name??zones[b.zone])+' · #'+b.id;name.append(sub);
+      }
+      el.append(name);
+      if(work.has(b.id)){
+        const mark=document.createElement('i');mark.title='Következő ütem';mark.className='dot s3';
+        if(phase==='route')mark.textContent=String(queue.indexOf(b)+1);
+        el.append(mark);
+      }
+      el.onclick=()=>select(b,true);
+      $('#results').append(el);
+    }
+  }
+  more();
+  $('#results').onscroll=e=>{
+    const a=e.currentTarget;if(a.scrollTop+a.clientHeight>=a.scrollHeight-60)more();
+  };
+  if(!rows.length)$('#results').textContent='Nincs találat. Próbálj rövidebb utcanevet.';
+  for(const [id,p] of [['recent','recent'],['next','route'],['south','south']])$('#'+id).setAttribute('aria-pressed',String(phase===p));
+  select(null);
+}
+function show(p=''){
+  zone=filter=-1;phase=p;$('#area').value=-1;$('#query').value='';panel(false);
+  update();fit(rows);
+}
+const districtSelect=$('#district');
+for(const d of districts)districtSelect.append(new Option((d.roman?d.roman+' · ':'')+d.name,d.slug));
+function setDistrict(d){
+  district=d;
+  districtSelect.value=d?.slug||'';
+  document.title=(d?d.name:'Budapest')+' épülettérképe · Párkány II';
+  border=null;
+  if(d){
+    border=new Path2D();
+    for(const [x,z] of d.ring)border.lineTo(x,z);
+    border.closePath();
+  }
+  queue=(d||data).route.map(i=>byId.get(i)).filter(b=>b&&b.stage!==2);
+  work=new Set(queue.map(b=>b.id));
+  const arr=ordered.filter(inDistrict);
+  order=queue.concat(arr.filter(b=>!work.has(b.id)));
+  $('#area').replaceChildren(new Option(d?d.name+' · összes épület':'Budapest és környéke',-1));
+  if(!d){
+    const all=document.createElement('optgroup');all.label='Összefoglaló nézetek';
+    groups.forEach(([n],i)=>all.append(new Option(n,-2-i)));
+    $('#area').append(all);
+  }
+  const areas=document.createElement('optgroup');areas.label='Környékek';
+  if(d)d.areas.forEach(([, ,name],i)=>{
+    const n=arr.filter(b=>b.sub===i).length;
+    if(n)areas.append(new Option(name+' · '+fmt(n),i));
+  });
+  else zones.forEach((name,i)=>areas.append(new Option(name,i)));
+  $('#area').append(areas);
+  $('#area').parentElement.hidden=!!d&&areas.childElementCount<2;
+  $('#recent').hidden=!!d&&d.id!==5;
+  $('#south').hidden=!!d&&d.id!==11;
+  $('#south').textContent=d?'Belső-Újbuda':'Újbuda és két pesti ház';
+  $('#next').hidden=!queue.length;
+  $('#next-name').textContent=(d||data).routeName+' · '+queue.length+' ház';
+  $('#view').textContent=d?'Áttekintés':'Egész terület';
+  document.querySelector('#index').hidden=embedded;
+  document.querySelector('#index').href=local?'./index.html':'./terkep/index.html';
+  show();
+}
+districtSelect.onchange=()=>{
+  const slug=districtSelect.value;
+  if(local){location.href=slug?'./'+slug+'.html':'../belvaros.html';return}
+  if(!embedded&&location.protocol!=='file:')history.replaceState(null,'',location.pathname+location.search+(slug?'#'+slug:''));
+  setDistrict(districts.find(d=>d.slug===slug));
+};
+window.addEventListener('pageshow',()=>{districtSelect.value=district?.slug||''});
+window.addEventListener('hashchange',()=>{
+  const target=byId.get(Number(location.hash.slice(1)));
+  if(!local)setDistrict(target?null:currentDistrict());
+  if(target&&location.hash){if(target.stage===3)show('pins');select(target,true)}
+});
+for(const [i,n] of [[-2,'Belváros'],[28,'Budai Vár'],[26,'Városliget'],[-3,'Újbuda'],[37,'Gazdagrét'],[42,'Budaörs']]){
+  const el=document.createElement('button');el.textContent=n;
+  el.onclick=()=>{$('#area').value=i;$('#area').dispatchEvent(new Event('change'))};
+  $('#shortcuts').append(el);
+}
+$('#pin-layer').onclick=()=>{
+  phase=phase==='pins'?'':'pins';filter=-1;$('#query').value='';update();fit(rows);
+};
+$('#area').onchange=e=>{zone=Number(e.target.value);filter=-1;if(phase!=='pins'||!places.some(inScope))phase='';$('#query').value='';update();fit(rows)};
+$('#query').oninput=()=>{if(phase!=='pins')phase='';update();fit(rows)};
+$('#query').onkeydown=e=>{if(e.key==='Enter'&&rows.length){e.target.blur();select(rows[0],true)}};
+$('#clear').onclick=$('#view').onclick=()=>show();
+$('#hide').onclick=()=>select(null);
+$('#plus').onclick=()=>zoom(width/2,height/2,1.6);
+$('#minus').onclick=()=>zoom(width/2,height/2,1/1.6);
+$('#key').onclick=()=>panel(!document.body.classList.contains('panel'));
+$('#south').onclick=()=>{show('south');fit(rows.filter(b=>b.zone!==14))};
+$('#recent').textContent='Ferenciek tere · '+recent.length+' új ház';
+$('#recent').onclick=()=>show('recent');
+$('#next').onclick=()=>show('route');
+for(const [id,delta] of [['prev',-1],['forward',1]]){
+  $('#'+id).onclick=()=>{if(selected&&rows.length)select(rows[(rows.indexOf(selected)+delta+rows.length)%rows.length],true)};
+}
+$('#fly').onclick=()=>{if(selected)send({fly:selected.id,name:selected.name,address:selected.addr||zones[selected.zone]})};
+$('#close').hidden=!embedded;$('#close').onclick=()=>send({close:true});
+mini.onclick=e=>{
+  framed=null;
+  const r=mini.getBoundingClientRect();
+  cx=((e.clientX-r.left)*mini.width/r.width-miniX)/miniScale;
+  cz=((e.clientY-r.top)*mini.height/r.height-miniY)/miniScale;scale=Math.max(scale,.35);redraw();
+};
+canvas.onwheel=e=>{
+  e.preventDefault();zoom(e.offsetX,e.offsetY,Math.exp(-Math.max(-.52,Math.min(.52,e.deltaY*.0025))));
+};
+const fingers=new Map();
+let moved=false;
+canvas.onpointerdown=e=>{
+  if(e.button!==0)return;
+  canvas.setPointerCapture(e.pointerId);
+  fingers.set(e.pointerId,[e.clientX,e.clientY]);moved=fingers.size>1;
+};
+canvas.onpointermove=e=>{
+  const last=fingers.get(e.pointerId);if(!last)return;
+  const dx=e.clientX-last[0],dy=e.clientY-last[1];
+  if(!moved&&Math.hypot(dx,dy)<4)return;
+  moved=true;framed=null;
+  if(fingers.size===1){cx-=dx/scale;cz-=dy/scale}
+  if(fingers.size===2){
+    const [x,y]=[...fingers.values()].find(p=>p!==last),r=canvas.getBoundingClientRect();
+    const d=Math.hypot(x-last[0],y-last[1]);
+    if(d>2)zoom(x-r.left,y-r.top,Math.hypot(x-e.clientX,y-e.clientY)/d);
+  }
+  fingers.set(e.pointerId,[e.clientX,e.clientY]);redraw();
+};
+canvas.onpointercancel=canvas.onlostpointercapture=e=>fingers.delete(e.pointerId);
+canvas.onpointerup=e=>{
+  if(!fingers.delete(e.pointerId)||moved)return;
+  const x=cx+(e.offsetX-width/2)/scale,z=cz+(e.offsetY-height/2)/scale;
+  const pin=drawnPins.find(t=>Math.hypot(t.x-e.offsetX,t.z-e.offsetY)<13);
+  if(pin){select(pin.b,true);return}
+  const area=areaLabels.find(t=>Math.abs(t.a-e.offsetX)<t.u&&Math.abs(t.b-e.offsetY)<t.v);
+  if(area?.area>=0){
+    $('#area').value=area.area;$('#area').dispatchEvent(new Event('change'));return;
+  }
+  if(area){framed=null;cx=area.x;cz=area.z;scale=.68;redraw();return}
+  if(scale<.17&&!selected){framed=null;cx=x;cz=z;scale=.38;redraw();return}
+  ctx.save();ctx.resetTransform();
+  // A numbered stop can sit in the courtyard of a concave building.
+  const mark=queue.find(b=>visible.has(b.id)&&(phase==='route'||b===queue[0])&&Math.hypot(x-b.x,z-b.z)*scale<=10);
+  const b=mark||rows.find(b=>b.rr&&x>=b.box[0]&&x<=b.box[2]&&z>=b.box[1]&&z<=b.box[3]&&ctx.isPointInPath(shape(b),x,z,'evenodd'));
+  ctx.restore();select(b||null);
+};
+window.onkeydown=e=>{
+  if(e.key==='Escape'){
+    if(document.body.classList.contains('panel'))panel(false);
+    else if(selected)select(null);
+    else send({close:true});
+    return;
+  }
+  if(e.target.matches('input,select,button'))return;
+  const delta=64/scale;
+  if(e.key==='ArrowRight')cx+=delta;
+  else if(e.key==='ArrowLeft')cx-=delta;
+  else if(e.key==='ArrowDown')cz+=delta;
+  else if(e.key==='ArrowUp')cz-=delta;
+  else if(e.key==='+'||e.key==='=')zoom(width/2,height/2,1.5);
+  else if(e.key==='-')zoom(width/2,height/2,.67);
+  else return;
+  framed=null;e.preventDefault();redraw();
+};
+function size(){
+  if(!canvas.clientWidth||!canvas.clientHeight)return;
+  width=canvas.clientWidth;height=canvas.clientHeight;dpr=Math.min(2,devicePixelRatio);
+  canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+  if(framed)fit(framed);
+  redraw();
+}
+size();new ResizeObserver(size).observe(canvas);
+setDistrict(district);
+const start=byId.get(Number(location.hash.slice(1)));
+if(location.hash&&start){if(start.stage===3)show('pins');select(start,true)}
+})();
+</script>
+</html>

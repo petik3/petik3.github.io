@@ -1,8 +1,8 @@
 // A mentett változatot a saját mappáján belül szolgáljuk ki.
 const base=self.registration.scope;
 const prefix='parkany-ii:'+base+':';
-const version=prefix+'3c951fd57e4756a4';
-const files=["Earcut-LICENSE.txt","assets/city.worker-D245dtsx.js","assets/index-Bpzc2miK.js","assets/index-DNSSwWBs.css","belvaros.html","bird0.bin","bird1.bin","bird2.bin","data/buda.dem","data/buda.json","data/budaors.json","data/city.bin","data/hegy.dem","data/hegy.json","data/jozsef.json","data/streets.json","hangok/Forrasok.md","hangok/bugas-0.wav","hangok/bugas-1.wav","hangok/csengo.wav","hangok/szarka-0.wav","hangok/traffic.mp3","hangok/varju-0.wav","ikon-180.png","ikon-192.png","ikon-512.png","index.html","manifest.webmanifest","naplo/allatkert.webp","naplo/bakats.webp","naplo/ballon.webp","naplo/baross.webp","naplo/becsikapu.webp","naplo/bmei.webp","naplo/bmek.webp","naplo/bmekonyv.webp","naplo/bmeq.webp","naplo/bors.webp","naplo/btk.webp","naplo/corvc.webp","naplo/deakter.webp","naplo/duna.webp","naplo/dunapart.webp","naplo/evszakok.webp","naplo/ferenc.webp","naplo/ferenciek.webp","naplo/feszek.webp","naplo/fiokak.webp","naplo/forgalom.webp","naplo/fovam.webp","naplo/garay.webp","naplo/gazdagret.webp","naplo/gerinc.webp","naplo/gesztenyes.webp","naplo/gozsdu.webp","naplo/groedel.webp","naplo/gutenberg.webp","naplo/hosok.webp","naplo/ikea.webp","naplo/infopark.webp","naplo/jak.webp","naplo/jozsef.webp","naplo/kaptato.webp","naplo/kapu.webp","naplo/kelenfold.webp","naplo/kiralylany.webp","naplo/kiskorut.webp","naplo/kisvasut.webp","naplo/kozossegikert.webp","naplo/liget.webp","naplo/lipot.webp","naplo/madach.webp","naplo/metro4.webp","naplo/muterem.webp","naplo/net.webp","naplo/opera.webp","naplo/orczy.webp","naplo/orias.webp","naplo/palmak.webp","naplo/palotak.webp","naplo/piac.webp","naplo/rozsak.webp","naplo/sashegy.webp","naplo/sch.webp","naplo/siklo.webp","naplo/sohajok.webp","naplo/somloi.webp","naplo/szarnyhid.webp","naplo/szechenyi.webp","naplo/szecska.webp","naplo/sztaki.webp","naplo/tanuszoda.webp","naplo/terasz.webp","naplo/terez.webp","naplo/tevetorony.webp","naplo/tornyok.webp","naplo/ttk.webp","naplo/ujbuda.webp","naplo/ustream.webp","naplo/uvegteto.webp","naplo/zikkurat.webp","naplo/zoldhid.webp"].map(p=>new URL(p,base).href);
+const version=prefix+'11516b54d855e14f';
+const files=["Earcut-LICENSE.txt","assets/city.worker-D245dtsx.js","assets/index-8zJ6ZGkM.js","assets/index-V6K2XR7u.css","belvaros.html","bird0.bin","bird1.bin","bird2.bin","data/buda.dem","data/buda.json","data/budaors.json","data/city.bin","data/hegy.dem","data/hegy.json","data/jozsef.json","data/streets.json","hangok/Forrasok.md","hangok/bugas-0.wav","hangok/bugas-1.wav","hangok/csengo.wav","hangok/szarka-0.wav","hangok/traffic.mp3","hangok/varju-0.wav","ikon-180.png","ikon-192.png","ikon-512.png","index.html","manifest.webmanifest","naplo/allatkert.webp","naplo/bakats.webp","naplo/ballon.webp","naplo/baross.webp","naplo/becsikapu.webp","naplo/bmei.webp","naplo/bmek.webp","naplo/bmekonyv.webp","naplo/bmeq.webp","naplo/bors.webp","naplo/btk.webp","naplo/corvc.webp","naplo/deakter.webp","naplo/duna.webp","naplo/dunapart.webp","naplo/evszakok.webp","naplo/ferenc.webp","naplo/ferenciek.webp","naplo/feszek.webp","naplo/fiokak.webp","naplo/forgalom.webp","naplo/fovam.webp","naplo/garay.webp","naplo/gazdagret.webp","naplo/gerinc.webp","naplo/gesztenyes.webp","naplo/gozsdu.webp","naplo/groedel.webp","naplo/gutenberg.webp","naplo/hosok.webp","naplo/ikea.webp","naplo/infopark.webp","naplo/jak.webp","naplo/jozsef.webp","naplo/kaptato.webp","naplo/kapu.webp","naplo/kelenfold.webp","naplo/kiralylany.webp","naplo/kiskorut.webp","naplo/kisvasut.webp","naplo/kozossegikert.webp","naplo/liget.webp","naplo/lipot.webp","naplo/madach.webp","naplo/metro4.webp","naplo/muterem.webp","naplo/net.webp","naplo/opera.webp","naplo/orczy.webp","naplo/orias.webp","naplo/palmak.webp","naplo/palotak.webp","naplo/piac.webp","naplo/rozsak.webp","naplo/sashegy.webp","naplo/sch.webp","naplo/siklo.webp","naplo/sohajok.webp","naplo/somloi.webp","naplo/szarnyhid.webp","naplo/szechenyi.webp","naplo/szecska.webp","naplo/sztaki.webp","naplo/tanuszoda.webp","naplo/terasz.webp","naplo/terez.webp","naplo/tevetorony.webp","naplo/tornyok.webp","naplo/ttk.webp","naplo/ujbuda.webp","naplo/ustream.webp","naplo/uvegteto.webp","naplo/zikkurat.webp","naplo/zoldhid.webp","terkep/index.html"].map(p=>new URL(p,base).href);
 const index=new URL('index.html',base).href;
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(version).then(c=>c.addAll(files.map(url=>new Request(url,{cache:'reload'})))));
@@ -19,11 +19,21 @@ self.addEventListener('fetch',event=>{
   const url=new URL(req.url);
   // Map deep links such as belvaros.html#60000 share the cached HTML.
   url.search='';url.hash='';
-  const key=url.href===base?index:url.href;
+  const maps=new URL('terkep/',base).href;
+  const key=url.href===base?index:url.href===maps?maps+'index.html':url.href;
+  if(key.startsWith(maps)&&key!==maps+'index.html'){
+    const slug=key.slice(maps.length).match(/^([a-z]+)\.html$/)?.[1];
+    if(slug)event.respondWith(fetch(req).catch(()=>Response.redirect(new URL('belvaros.html#'+slug,base).href)));
+    return;
+  }
   if(!files.includes(key))return;
   event.respondWith((async()=>{
-    const cache=await caches.open(version);
-    const saved=await cache.match(key);
-    return saved||fetch(req);
+    // A purged or unreadable mobile cache must not block an online navigation.
+    try{
+      const cache=await caches.open(version);
+      const saved=await cache.match(key);
+      if(saved)return saved;
+    }catch{}
+    return fetch(req);
   })());
 });
